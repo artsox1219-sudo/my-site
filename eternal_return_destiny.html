@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171923">
+<title>나의 운명 실험체는?</title>
+<style>
+:root { color-scheme: dark; --bg:#11131b; --panel:#1b1f2b; --line:#34394a; --accent:#a78bfa; --muted:#a5adbf; }
+* { box-sizing:border-box; }
+body { margin:0; min-height:100vh; display:grid; place-items:center; padding:24px; color:#f4f1ff; background:radial-gradient(ellipse at 50% 20%,#30284b 0%,#171923 48%,#0d0f16 100%); font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif; }
+main { width:min(100%,520px); text-align:center; padding:clamp(28px,7vw,56px) 24px; border:1px solid var(--line); border-radius:24px; background:linear-gradient(145deg,rgba(35,39,55,.96),rgba(21,23,33,.96)); box-shadow:0 24px 80px #0008; }
+.kicker { color:var(--accent); font-size:12px; letter-spacing:.28em; font-weight:800; }
+h1 { margin:18px 0 10px; font-size:clamp(28px,7vw,42px); letter-spacing:-.06em; }
+p { color:var(--muted); line-height:1.7; margin:0 0 30px; }
+button { width:100%; border:0; border-radius:14px; padding:18px 20px; color:#171323; background:linear-gradient(110deg,#c4b5fd,#a78bfa); font-size:17px; font-weight:900; cursor:pointer; box-shadow:0 8px 28px #8b5cf644; transition:transform .15s,filter .15s; }
+button:hover { transform:translateY(-2px); filter:brightness(1.08); }
+button:active { transform:translateY(0); }
+.small { margin-top:20px; font-size:11px; color:#7e879b; }
+</style>
+</head>
+<body>
+<main>
+  <div class="kicker">ETERNAL RETURN · DESTINY RANDOM</div>
+  <h1>나의 운명 실험체는?</h1>
+  <p>버튼을 누르는 순간,<br>당신의 운명인 실험체의 나무위키로 이동합니다.</p>
+  <button id="go">운명 확인하기 ↗</button>
+  <div class="small">당신의 운명은 이미 정해져 있을지도 모릅니다.</div>
+</main>
+<script>
+const characters = [
+  '재키',
+  '아야',
+  '현우',
+  '매그너스',
+  '피오라',
+  '나딘',
+  '자히르',
+  '하트',
+  '아이솔',
+  '리 다이린',
+  '유키',
+  '혜진',
+  '쇼우',
+  '키아라',
+  '시셀라',
+  '아드리아나',
+  '쇼이치',
+  '엘레나',
+  '레녹스',
+  '로지',
+  '루크',
+  '캐시',
+  '아델라',
+  '버니스',
+  '바바라',
+  '알렉스',
+  '수아',
+  '레온',
+  '일레븐',
+  '리오',
+  '윌리엄',
+  '나타폰',
+  '제니',
+  '요한',
+  '비앙카',
+  '마이',
+  '펠릭스',
+  '프리야',
+  '아디나',
+  '에스텔',
+  '피올로',
+  '테오도르',
+  '아르다',
+  '아비게일',
+  '알론소',
+  '레니',
+  '케네스',
+  '샬럿',
+  '유민',
+  '이슈트반',
+  '슈린',
+  '띠아',
+  '마커스',
+  '바냐',
+  '이렘',
+  '에키온',
+  '다니엘',
+  '엠마',
+  '실비아',
+  '셀린',
+  '타지아',
+  '칼라',
+  '카밀로',
+  '이안',
+  '마르티나',
+  '아이작',
+  '라우라',
+  '이바',
+  '에이든',
+  '헤이즈',
+  '니키',
+  '클로에',
+  '얀',
+  '르노어',
+  '가넷',
+  '카티야',
+  '데비&마를렌',
+  '펜리르',
+  '헨리',
+  '유스티나',
+  '크레이버',
+  '루치아',
+  '세레스',
+  '메이사',
+  '미르카',
+  '비형',
+  '다르코',
+  '살럿',
+  '블레어'
+];
+
+// 클릭하면 이름을 보여주는 중간 화면 없이 바로 나무위키 문서로 이동
+document.getElementById("go").addEventListener("click", () => {
+  const chosen = characters[Math.floor(Math.random() * characters.length)];
+  const title = chosen.includes("(") ? chosen : chosen + "(이터널 리턴)";
+  location.href = "https://namu.wiki/w/" + encodeURIComponent(title);
+});
+</script>
+</body>
+</html>
